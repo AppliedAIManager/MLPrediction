@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="MLPrediction.Consumer/MLPrediction.Consumer.csproj" />
+  <Project Path="MLPrediction.WebApi/MLPrediction.WebApi.csproj" />
   <Project Path="MLPrediction/MLPrediction.csproj" />
 </Solution>

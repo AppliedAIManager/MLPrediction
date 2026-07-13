@@ -1,0 +1,88 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "MLPrediction.WebApi",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/prediction": {
+      "post": {
+        "summary": "Run prediction",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ModelInput" },
+              "examples": {
+                "sample": {
+                  "summary": "Sample input",
+                  "value": {
+                    "Vendor_id": "VTS",
+                    "Passenger_count": 1.0,
+                    "Trip_time_in_secons": 600.0,
+                    "Trip_distance": 2.5,
+                    "Payment_type": "CRD",
+                    "Fare_amount": 10.0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful prediction",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ModelOutput" },
+                "examples": {
+                  "sample": {
+                    "summary": "Sample output",
+                    "value": {
+                      "Vendor_id": [0.0],
+                      "Passenger_count": 1.0,
+                      "Trip_time_in_secons": 600.0,
+                      "Trip_distance": 2.5,
+                      "Payment_type": [0.0],
+                      "Fare_amount": 10.0,
+                      "Features": [0.0, 1.0],
+                      "Score": 12.34
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ModelInput": {
+        "type": "object",
+        "properties": {
+          "Vendor_id": { "type": "string" },
+          "Passenger_count": { "type": "number", "format": "float" },
+          "Trip_time_in_secons": { "type": "number", "format": "float" },
+          "Trip_distance": { "type": "number", "format": "float" },
+          "Payment_type": { "type": "string" },
+          "Fare_amount": { "type": "number", "format": "float" }
+        }
+      },
+      "ModelOutput": {
+        "type": "object",
+        "properties": {
+          "Vendor_id": { "type": "array", "items": { "type": "number" } },
+          "Passenger_count": { "type": "number", "format": "float" },
+          "Trip_time_in_secons": { "type": "number", "format": "float" },
+          "Trip_distance": { "type": "number", "format": "float" },
+          "Payment_type": { "type": "array", "items": { "type": "number" } },
+          "Fare_amount": { "type": "number", "format": "float" },
+          "Features": { "type": "array", "items": { "type": "number" } },
+          "Score": { "type": "number", "format": "float" }
+        }
+      }
+    }
+  }
+}

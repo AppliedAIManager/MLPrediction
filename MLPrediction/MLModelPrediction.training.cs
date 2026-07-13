@@ -8,14 +8,14 @@ using System.Threading.Tasks;
 using Microsoft.ML;
 using Microsoft.ML.Data;
 using Microsoft.ML.Trainers;
-using Microsoft.ML.Trainers.FastTree;
+using Microsoft.ML.Trainers.LightGbm;
 using Microsoft.ML.Transforms;
 
 namespace MLPrediction
 {
     public partial class MLModelPrediction
     {
-        public const string RetrainFilePath =  @"C:\Users\AdrianKrześniak\source\repos\MLModelPrediction\DataSet\taxi-fare-train.csv";
+        public const string RetrainFilePath =  @"C:\Users\AdrianKrześniak\source\repos\MLPrediction\MLPrediction\Dataset\taxi-fare-train.csv";
         public const char RetrainSeparatorChar = ',';
         public const bool RetrainHasHeader =  true;
         public const bool RetrainAllowQuoting =  false;
@@ -94,7 +94,7 @@ namespace MLPrediction
             var pipeline = mlContext.Transforms.Categorical.OneHotEncoding(new []{new InputOutputColumnPair(@"vendor_id", @"vendor_id"),new InputOutputColumnPair(@"payment_type", @"payment_type")}, outputKind: OneHotEncodingEstimator.OutputKind.Indicator)      
                                     .Append(mlContext.Transforms.ReplaceMissingValues(new []{new InputOutputColumnPair(@"passenger_count", @"passenger_count"),new InputOutputColumnPair(@"trip_time_in_secons", @"trip_time_in_secons"),new InputOutputColumnPair(@"trip_distance", @"trip_distance")}))      
                                     .Append(mlContext.Transforms.Concatenate(@"Features", new []{@"vendor_id",@"payment_type",@"passenger_count",@"trip_time_in_secons",@"trip_distance"}))      
-                                    .Append(mlContext.Regression.Trainers.FastForest(new FastForestRegressionTrainer.Options(){NumberOfTrees=37,NumberOfLeaves=54,FeatureFraction=1F,LabelColumnName=@"fare_amount",FeatureColumnName=@"Features"}));
+                                    .Append(mlContext.Regression.Trainers.LightGbm(new LightGbmRegressionTrainer.Options(){NumberOfLeaves=4,NumberOfIterations=868,MinimumExampleCountPerLeaf=22,LearningRate=0.9999997766729865,LabelColumnName=@"fare_amount",FeatureColumnName=@"Features",Booster=new GradientBooster.Options(){SubsampleFraction=0.9999997766729865,FeatureFraction=0.970411705424049,L1Regularization=4.176758813768299E-10,L2Regularization=0.7775727797996285},MaximumBinCountPerFeature=208}));
 
             return pipeline;
         }

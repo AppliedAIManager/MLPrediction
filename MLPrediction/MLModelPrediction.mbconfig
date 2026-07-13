@@ -8,7 +8,7 @@
     "KeepPunctuations": false,
     "AllowQuoting": false,
     "Type": "TabularFile",
-    "FilePath": "C:\\Users\\AdrianKrześniak\\source\\repos\\MLModelPrediction\\DataSet\\taxi-fare-train.csv",
+    "FilePath": "C:\\Users\\AdrianKrześniak\\source\\repos\\MLPrediction\\MLPrediction\\Dataset\\taxi-fare-train.csv",
     "Delimiter": ",",
     "DecimalMarker": ".",
     "HasHeader": true,
@@ -74,11 +74,11 @@
       {
         "Version": 1,
         "Type": "Trial",
-        "TrainerName": "FastForestRegression",
-        "Score": 0.8884715098885656,
-        "RuntimeInSeconds": 0.316,
+        "TrainerName": "LightGbmRegression",
+        "Score": 0.89869363107066147,
+        "RuntimeInSeconds": 0.812,
         "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e4",
+          "_SCHEMA_": "e0 * e1 * e2 * e5",
           "e0": {
             "OutputColumnNames": [
               "vendor_id",
@@ -111,10 +111,16 @@
             ],
             "OutputColumnName": "Features"
           },
-          "e4": {
-            "NumberOfTrees": 37,
-            "NumberOfLeaves": 54,
-            "FeatureFraction": 1.0,
+          "e5": {
+            "NumberOfLeaves": 4,
+            "MinimumExampleCountPerLeaf": 22,
+            "LearningRate": 0.99999977667298645,
+            "NumberOfTrees": 868,
+            "SubsampleFraction": 0.99999977667298645,
+            "MaximumBinCountPerFeature": 208,
+            "FeatureFraction": 0.970411705424049,
+            "L1Regularization": 4.1767588137682988E-10,
+            "L2Regularization": 0.77757277979962847,
             "LabelColumnName": "fare_amount",
             "FeatureColumnName": "Features"
           }
@@ -124,8 +130,8 @@
         "Version": 1,
         "Type": "Trial",
         "TrainerName": "FastForestRegression",
-        "Score": 0.883585773028992,
-        "RuntimeInSeconds": 0.248,
+        "Score": 0.88646385428181373,
+        "RuntimeInSeconds": 0.288,
         "Parameter": {
           "_SCHEMA_": "e0 * e1 * e2 * e4",
           "e0": {
@@ -161,9 +167,9 @@
             "OutputColumnName": "Features"
           },
           "e4": {
-            "NumberOfTrees": 22,
-            "NumberOfLeaves": 13,
-            "FeatureFraction": 0.8716215,
+            "NumberOfTrees": 6,
+            "NumberOfLeaves": 4,
+            "FeatureFraction": 0.9750671,
             "LabelColumnName": "fare_amount",
             "FeatureColumnName": "Features"
           }
@@ -173,8 +179,8 @@
         "Version": 1,
         "Type": "Trial",
         "TrainerName": "FastForestRegression",
-        "Score": 0.88323932670284522,
-        "RuntimeInSeconds": 0.2,
+        "Score": 0.88276622807249316,
+        "RuntimeInSeconds": 0.268,
         "Parameter": {
           "_SCHEMA_": "e0 * e1 * e2 * e4",
           "e0": {
@@ -210,7 +216,7 @@
             "OutputColumnName": "Features"
           },
           "e4": {
-            "NumberOfTrees": 7,
+            "NumberOfTrees": 11,
             "NumberOfLeaves": 4,
             "FeatureFraction": 1.0,
             "LabelColumnName": "fare_amount",
@@ -222,8 +228,8 @@
         "Version": 1,
         "Type": "Trial",
         "TrainerName": "FastForestRegression",
-        "Score": 0.88284991387775369,
-        "RuntimeInSeconds": 0.215,
+        "Score": 0.87481878486532039,
+        "RuntimeInSeconds": 0.277,
         "Parameter": {
           "_SCHEMA_": "e0 * e1 * e2 * e4",
           "e0": {
@@ -261,7 +267,7 @@
           "e4": {
             "NumberOfTrees": 4,
             "NumberOfLeaves": 4,
-            "FeatureFraction": 0.94446224,
+            "FeatureFraction": 1.0,
             "LabelColumnName": "fare_amount",
             "FeatureColumnName": "Features"
           }
@@ -272,7 +278,7 @@
         "Type": "Trial",
         "TrainerName": "FastForestRegression",
         "Score": 0.87481878486532039,
-        "RuntimeInSeconds": 0.516,
+        "RuntimeInSeconds": 0.242,
         "Parameter": {
           "_SCHEMA_": "e0 * e1 * e2 * e4",
           "e0": {
